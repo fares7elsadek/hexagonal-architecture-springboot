@@ -1,0 +1,14 @@
+services:
+  postgresql:
+    image: postgres
+    container_name: postgresql-hexagonal
+    environment:
+      POSTGRES_USER: username
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: hexagonal
+    volumes:
+      - postgres-hexagonal:/data/postgres
+    restart: unless-stopped
+
+volumes:
+  postgres-hexagonal:
